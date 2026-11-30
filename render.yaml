@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: appbrain-svg-crawler
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PACKAGES
+        value: com.hw.color.car.flow
+      - key: CRAWL_TOKEN
+        generateValue: true
+      - key: REQUEST_TIMEOUT
+        value: "25"
+      - key: MAX_SAMPLES_PER_PACKAGE
+        value: "2160"
