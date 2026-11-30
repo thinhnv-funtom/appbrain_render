@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Public Browser Mirror</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="dot"></span> Remote Browser</div>
+    <div id="status">Not connected</div>
+  </header>
+  <main>
+    <section class="toolbar">
+      <button id="back" title="Back" disabled>←</button>
+      <button id="forward" title="Forward" disabled>→</button>
+      <button id="reload" title="Reload" disabled>↻</button>
+      <input id="url" type="text" placeholder="https://example.com" autocomplete="url">
+      <button id="go" class="primary">Go</button>
+    </section>
+    <section class="viewport-wrap">
+      <div class="viewport-head"><span id="page-title">Browser viewport</span><span id="page-url"></span></div>
+      <div id="viewport" tabindex="0">
+        <div class="empty">
+          <div class="icon">◉</div>
+          <h2>Remote Chromium browser</h2>
+          <p>Connect, then enter a website address to begin.</p>
+        </div>
+        <img id="screen" alt="Remote browser screen" draggable="false">
+      </div>
+    </section>
+    <section class="controls">
+      <span>Click inside the browser to interact</span>
+      <div class="right">
+        <button id="scroll-up" disabled>↑ Scroll</button>
+        <button id="scroll-down" disabled>↓ Scroll</button>
+        <button id="end" class="danger" disabled>End session</button>
+      </div>
+    </section>
+    <p class="notice">This is a shared remote browser session for the current page. Do not enter passwords or sensitive information on an untrusted deployment.</p>
+  </main>
+
+  <dialog id="login" open>
+    <form method="dialog" id="login-form">
+      <h2>Connect to browser</h2>
+      <p>Enter the access token provided by the server administrator.</p>
+      <input id="token" type="password" placeholder="Access token" required>
+      <button class="primary" type="submit">Connect</button>
+      <small id="login-error"></small>
+    </form>
+  </dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>

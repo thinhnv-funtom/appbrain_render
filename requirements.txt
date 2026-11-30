@@ -1,3 +1,4 @@
-fastapi>=0.115,<1
-uvicorn[standard]>=0.30,<1
-httpx>=0.27,<1
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+playwright==1.52.0
+pydantic==2.11.4

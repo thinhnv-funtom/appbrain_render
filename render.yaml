@@ -1,15 +1,15 @@
 services:
   - type: web
-    name: appbrain-svg-crawler
+    name: public-browser-mirror
     runtime: docker
-    plan: free
+    plan: starter
     healthCheckPath: /health
     envVars:
-      - key: PACKAGES
-        value: com.hw.color.car.flow
-      - key: CRAWL_TOKEN
+      - key: BROWSER_ACCESS_TOKEN
         generateValue: true
-      - key: REQUEST_TIMEOUT
-        value: "25"
-      - key: MAX_SAMPLES_PER_PACKAGE
-        value: "2160"
+      - key: SESSION_TTL_SECONDS
+        value: "1800"
+      - key: MAX_SESSIONS
+        value: "5"
+      - key: PLAYWRIGHT_HEADLESS
+        value: "true"
